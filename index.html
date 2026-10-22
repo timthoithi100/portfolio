@@ -190,10 +190,10 @@
   .card:hover .chip{border-color:rgba(72,216,198,0.3); color:var(--text);}
   .card-link{margin-top:auto; font-family:'JetBrains Mono',monospace; font-size:12.5px; color:var(--teal); text-decoration:none; display:inline-flex; align-items:center; gap:6px; transition:gap 0.2s;}
   .card-link:hover{filter:brightness(1.15); gap:10px;}
-  .card.oss{grid-column:1/-1; flex-direction:row; align-items:center; gap:24px; flex-wrap:wrap; border-color:rgba(255,122,69,0.3);}
-  .card.oss:hover{border-color:var(--spray); box-shadow:0 12px 40px rgba(0,0,0,0.45), 0 0 24px var(--spray-glow);}
-  .card.oss .card-body{flex:1; min-width:240px;}
-  .card.oss .kind{color:var(--spray);}
+  
+  /* full-width card style */
+  .card.wide{grid-column:1/-1; flex-direction:row; align-items:center; gap:24px; flex-wrap:wrap;}
+  .card.wide .card-body{flex:1; min-width:240px;}
 
   /* footer / contact */
   footer{padding:90px 0 50px; position:relative; overflow:hidden;}
@@ -321,41 +321,16 @@
           <a class="card-link" href="https://github.com/timthoithi100/insight-agent" target="_blank" rel="noopener">View repository →</a>
         </div>
 
-        <div class="card reveal">
-          <div class="card-top">
-            <div>
-              <span class="kind">PRODUCTION CLIENT WEBSITE</span>
-              <h3>Pewa Miracle Travel &amp; Tours</h3>
+        <div class="card wide reveal">
+          <div class="card-body">
+            <span class="kind">PRODUCTION CLIENT WEBSITE</span>
+            <h3 style="margin-bottom:8px;">Pewa Miracle Travel &amp; Tours</h3>
+            <p style="margin-bottom:18px;">Designed, built, and deployed a live website for a licensed Nairobi travel company — currently serving real users. Handled domain configuration, DNS, SSL setup, and hosting end-to-end, without a template or website builder.</p>
+            <div class="stack" style="margin-bottom:0;">
+              <span class="chip">HTML</span><span class="chip">CSS</span><span class="chip">JavaScript</span><span class="chip">DNS / SSL</span>
             </div>
-          </div>
-          <p>Designed, built, and deployed a live website for a licensed Nairobi travel company — currently serving real users. Handled domain configuration, DNS, SSL setup, and hosting end-to-end, without a template or website builder.</p>
-          <div class="stack">
-            <span class="chip">HTML</span><span class="chip">CSS</span><span class="chip">JavaScript</span><span class="chip">DNS / SSL</span>
           </div>
           <a class="card-link" href="https://pewamiracletravel.com" target="_blank" rel="noopener">View live site →</a>
-        </div>
-
-        <div class="card reveal">
-          <div class="card-top">
-            <div>
-              <span class="kind">FULL-STACK CRUD APP</span>
-              <h3>tasks-app</h3>
-            </div>
-          </div>
-          <p>A full-stack tasks application built with React/TypeScript on the frontend and FastAPI/Python on the backend, covering create, read, update and delete flows end to end.</p>
-          <div class="stack">
-            <span class="chip">React</span><span class="chip">TypeScript</span><span class="chip">FastAPI</span>
-          </div>
-          <a class="card-link" href="https://github.com/timthoithi100/tasks-app" target="_blank" rel="noopener">View repository →</a>
-        </div>
-
-        <div class="card oss reveal">
-          <div class="card-body">
-            <span class="kind">OPEN SOURCE · MEMTOMEM</span>
-            <h3 style="margin-bottom:8px;">PR #453 — CLI navigation fix</h3>
-            <p style="margin-bottom:0;">Diagnosed a misleading navigation hint in an unfamiliar CLI wizard — it displayed a "back" option when no back path existed — and traced the fix to the wizard's position state rather than patching the single symptom. Added two regression tests with Click's CliRunner to guard both the fix and existing back-navigation behaviour.</p>
-          </div>
-          <a class="card-link" href="https://github.com/memtomem/memtomem/pull/453" target="_blank" rel="noopener">View pull request →</a>
         </div>
 
       </div>
