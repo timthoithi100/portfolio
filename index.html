@@ -1,3 +1,4 @@
+```html
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -89,11 +90,12 @@
     font-family:'Space Grotesk',sans-serif;
     font-weight:700;
     font-size:clamp(48px, 7.5vw, 84px);
-    line-height:0.98;
-    margin:0 0 6px;
+    line-height:1.1;
+    margin:0 0 24px;
     display:inline-block;
     transform:skewX(-3deg);
     letter-spacing:-0.02em;
+    min-height:1.2em;
   }
   .tag-name .spray{
     color:var(--spray);
@@ -102,15 +104,15 @@
       -2px 1px 0 rgba(255,122,69,0.18),
       0 4px 22px var(--spray-glow);
   }
-  .role-line{
-    font-family:'JetBrains Mono',monospace;
-    font-size:clamp(15px,2.1vw,19px);
-    color:var(--teal);
-    margin:16px 0 26px;
-    min-height:26px;
-    text-shadow:0 0 14px var(--teal-glow);
+  .tag-name .caret{
+    display:inline-block;
+    width:0.15em;
+    height:0.8em;
+    background:var(--spray);
+    margin-left:6px;
+    vertical-align:baseline;
+    animation:blink 1s step-end infinite;
   }
-  .role-line .caret{display:inline-block; width:9px; height:1.1em; background:var(--teal); margin-left:3px; vertical-align:-3px; animation:blink 1s step-end infinite;}
   @keyframes blink{50%{opacity:0;}}
 
   .pitch{font-size:16.5px; line-height:1.75; color:var(--muted); max-width:54ch; margin-bottom:34px;}
@@ -236,8 +238,7 @@
       <div class="hero-grid">
         <div>
           <div class="eyebrow">Nairobi, Kenya · systems online</div>
-          <h1 class="tag-name">Tim <span class="spray">Thoithi</span></h1>
-          <div class="role-line mono" id="role-text">Platform Engineer<span class="caret"></span></div>
+          <h1 class="tag-name" id="name-text">Tim <span class="spray">Thoithi</span><span class="caret"></span></h1>
           <p class="pitch">
             I build applications, then engineer the systems that let them run reliably at scale.
             <strong>React and Python interfaces one day, a Kubernetes cluster the next</strong> —
@@ -405,37 +406,64 @@
     document.querySelectorAll('.reveal').forEach(el => el.classList.add('visible'));
   }
 
-  // role typer
-  const roles = ["Platform Engineer"];
-  const el = document.getElementById('role-text');
-  let ri = 0;
+  // Name typing & erasing animation
+  const el = document.getElementById('name-text');
+  const firstName = "Tim ";
+  const lastName = "Thoithi";
+  const fullText = firstName + lastName;
 
-  function typeRole(role, cb){
+  function typeName(cb) {
     let i = 0;
     const caret = '<span class="caret"></span>';
     const iv = setInterval(() => {
       i++;
-      el.innerHTML = role.slice(0, i) + caret;
-      if (i >= role.length){ clearInterval(iv); setTimeout(cb, 1400); }
-    }, 55);
+      let currentHTML = "";
+      if (i <= firstName.length) {
+        currentHTML = fullText.slice(0, i);
+      } else {
+        currentHTML = firstName + '<span class="spray">' + lastName.slice(0, i - firstName.length) + '</span>';
+      }
+      el.innerHTML = currentHTML + caret;
+      if (i >= fullText.length) {
+        clearInterval(iv);
+        setTimeout(cb, 2000);
+      }
+    }, 60);
   }
-  function eraseRole(cb){
-    let text = el.textContent;
+
+  function eraseName(cb) {
+    let i = fullText.length;
     const caret = '<span class="caret"></span>';
     const iv = setInterval(() => {
-      text = text.slice(0, -1);
-      el.innerHTML = text + caret;
-      if (text.length === 0){ clearInterval(iv); cb(); }
+      i--;
+      let currentHTML = "";
+      if (i <= 0) {
+        currentHTML = "";
+      } else if (i <= firstName.length) {
+        currentHTML = fullText.slice(0, i);
+      } else {
+        currentHTML = firstName + '<span class="spray">' + lastName.slice(0, i - firstName.length) + '</span>';
+      }
+      el.innerHTML = currentHTML + caret;
+      if (i <= 0) {
+        clearInterval(iv);
+        cb();
+      }
     }, 30);
   }
-  function cycle(){
-    ri = (ri + 1) % roles.length;
-    eraseRole(() => typeRole(roles[ri], cycle));
+
+  function cycleName() {
+    eraseName(() => {
+      setTimeout(() => typeName(cycleName), 400);
+    });
   }
-  if (!reduceMotion){
-    setTimeout(cycle, 1600);
+
+  if (!reduceMotion) {
+    setTimeout(cycleName, 1600);
   }
 </script>
 
 </body>
 </html>
+
+```
